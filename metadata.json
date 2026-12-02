@@ -1,0 +1,6 @@
+{
+  "name": "ወርሃዊ ሪፖርት · Monthly Staff & Supervisor Report",
+  "description": "Submit monthly student reports, track Khatm and Qaida completions, and review supervisor reports with official print & CSV export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

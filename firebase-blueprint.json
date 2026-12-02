@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and role title for staff and supervisors.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "roleTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "roleTitle", "email", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized reviewer/admin account allowed to review and approve monthly reports.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "fullName", "grantedBy", "createdAt"]
+    },
+    "MonthlyReport": {
+      "title": "MonthlyReport",
+      "description": "Monthly bilingual Amharic/English staff and supervisor student report.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reportType": {
+          "type": "string",
+          "enum": ["supervisor", "operator"]
+        },
+        "staffName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "staffRole": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "reportMonth": {
+          "type": "integer",
+          "description": "Ethiopian calendar month 1..13"
+        },
+        "reportYear": {
+          "type": "integer",
+          "description": "Ethiopian calendar year E.C. 1900..2200"
+        },
+        "submissionDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "submitted", "approved"]
+        },
+        "activeStudents": { "type": "integer" },
+        "shift1Students": { "type": "integer" },
+        "shift2Students": { "type": "integer" },
+        "handedOver": { "type": "integer" },
+        "received": { "type": "integer" },
+        "returnedStudents": { "type": "integer" },
+        "droppedOut": { "type": "integer" },
+        "targetQuota": { "type": "integer" },
+        "newlyRegistered": { "type": "integer" },
+        "remaining": { "type": "integer" },
+        "movementNotes": { "type": "string", "maxLength": 5000 },
+        "khatmCount": { "type": "integer" },
+        "khatmNames": { "type": "string", "maxLength": 5000 },
+        "qaidaCount": { "type": "integer" },
+        "qaidaNames": { "type": "string", "maxLength": 5000 },
+        "challenges": { "type": "string", "maxLength": 5000 },
+        "solutions": { "type": "string", "maxLength": 5000 },
+        "reflection": { "type": "string", "maxLength": 5000 },
+        "feedback": { "type": "string", "maxLength": 5000 },
+        "students": {
+          "type": "object",
+          "description": "Categorized student rosters (active_students, handed_over, received, returned_students, dropped_out, newly_registered, remaining, khatm, qaida)."
+        },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "staffName",
+        "staffRole",
+        "reportMonth",
+        "reportYear",
+        "submissionDate",
+        "status",
+        "activeStudents",
+        "shift1Students",
+        "shift2Students",
+        "handedOver",
+        "received",
+        "returnedStudents",
+        "droppedOut",
+        "targetQuota",
+        "newlyRegistered",
+        "remaining",
+        "movementNotes",
+        "khatmCount",
+        "khatmNames",
+        "qaidaCount",
+        "qaidaNames",
+        "challenges",
+        "solutions",
+        "reflection",
+        "feedback",
+        "students",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles indexed by Firebase Auth UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Reviewer/admin role registry indexed by Firebase Auth UID."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MonthlyReport" },
+      "description": "Monthly staff and supervisor reports."
+    }
+  }
+}
